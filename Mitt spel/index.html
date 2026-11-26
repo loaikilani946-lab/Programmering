@@ -25,11 +25,12 @@
     var bulletY = playerY;
     var bulletExists = false;
 
-    
+
 
     //Funktionen update kör spelets uppdateringar och logik
     function update(){
-        fill("black");
+        picture(0, 0, "bakgrund.png");
+        
         if(playerX < 20) {
             playerX = 20;
         }
@@ -37,7 +38,7 @@
         // Kontrollerar om spelaren har 0 liv
         // visar GAME OVER och stoppar spelet
         if(lives <= 0) {
-            text(totalWidth / 2, totalHeight / 2, 50, "GAME OVER" , "red");
+            text(totalWidth / 2, totalHeight / 2, 100, "GAME OVER" , "red");
             text(20, 40, 30, "Liv: " + lives, "white");
             return;
         }
@@ -106,6 +107,13 @@
         if(bulletExists == true) {
             bulletY = bulletY - 5;
         }
+
+        if(bulletExists == true) {
+            bulletX = bulletX - 5;
+        }
+
+
+
 
         // Skapar en kula när spelaren trycker på space
         if(keyboard.space && bulletExists == false) {
