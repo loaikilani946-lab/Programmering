@@ -17,13 +17,25 @@
     var zombieHit = false;
     var lives = 3;
 
+    // variabler för kulan
+    // var kulan är i sidled
+    // var kulan är i höjdled
+    // om kulan funns i spelet just nu
+    var bulletX = playerX;
+    var bulletY = playerY;
+    var bulletExists = false;
+
     
+
     //Funktionen update kör spelets uppdateringar och logik
     function update(){
         fill("black");
         if(playerX < 20) {
             playerX = 20;
         }
+
+        // Kontrollerar om spelaren har 0 liv
+        // visar GAME OVER och stoppar spelet
         if(lives <= 0) {
             text(totalWidth / 2, totalHeight / 2, 50, "GAME OVER" , "red");
             text(20, 40, 30, "Liv: " + lives, "white");
@@ -84,6 +96,23 @@
     // Ritar spelaren och zombien
         circle(playerX, playerY, 20, "lime");
         circle(zombieX, zombieY, 20, "red");
+
+        // Riter kulan om den fimms 
+        if(bulletExists == true) {
+            circle(bulletX, bulletY, 5, "yellow")
+        }
+
+        // Gör kulan röra sig uppåt
+        if(bulletExists == true) {
+            bulletY = bulletY - 5;
+        }
+
+        // Skapar en kula när spelaren trycker på space
+        if(keyboard.space && bulletExists == false) {
+          bulletX = playerX;
+          bulletY = playerY;
+          bulletExists = true  
+        }
 
         // Movement
         // Kontrollerar spelarens rörelse med piltangentarena
