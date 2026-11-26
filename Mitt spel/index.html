@@ -24,6 +24,11 @@
         if(playerX < 20) {
             playerX = 20;
         }
+        if(lives <= 0) {
+            text(totalWidth / 2, totalHeight / 2, 50, "GAME OVER" , "red");
+            text(20, 40, 30, "Liv: " + lives, "white");
+            return;
+        }
 
          // Håller spelaren inom skärmens gränser
         if (playerX > totalWidth - 20) {
