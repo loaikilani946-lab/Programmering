@@ -21,9 +21,11 @@
     // var kulan är i sidled
     // var kulan är i höjdled
     // om kulan funns i spelet just nu
-    var bulletX = playerX;
-    var bulletY = playerY;
-    var bulletExists = false;
+    //var bulletX = playerX;
+    //var bulletY = playerY;
+    //var bulletExists = false;
+
+    var bullets = [];
 
 
 
@@ -43,7 +45,23 @@
             return;
         }
 
-        // Gör kulan röra sig uppåt
+
+        // Ritar alla kulor
+        for(var i = 0; i < bullets.length; i++) {
+        bullets[i].y = bullets[i].y - 5
+        circle(bullets[i].x, bullets[i].y, 5, "Green");
+
+        }
+
+        for (var i = bullets.length - 1; i >= 0; i--) {
+            if(bullets[i].y < 0) {
+                bullets.splice(i, 1);
+            }
+        }
+
+
+
+
 
          // Håller spelaren inom skärmens gränser
         if (playerX > totalWidth - 20) {
@@ -100,33 +118,33 @@
         circle(playerX, playerY, 20, "lime");
         circle(zombieX, zombieY, 20, "red");
 
-        // Riter kulan om den fimms 
-        if(bulletExists == true) {
-            circle(bulletX, bulletY, 5, "yellow")
-        }
+        // // Riter kulan om den fimms 
+        // if(bulletExists == true) {
+        //     circle(bulletX, bulletY, 5, "yellow")
+        // }
 
-        // Gör kulan röra sig uppåt
-        if(bulletExists == true) {
-            bulletY = bulletY - 5;
-        }
-        // Tar bort kulan när den lämnar skärmen
-        if(bulletY < 0) {
-            blletExists = false;
-        }
+        // // Gör kulan röra sig uppåt
+        // if(bulletExists == true) {
+        //     bulletY = bulletY - 5;
+        // }
+        // // Tar bort kulan när den lämnar skärmen
+        // if(bulletY < 0) {
+        //     bulletExists = false;
+        // }
 
-        if(bulletExists == true) {
-            bulletX = bulletX - 5;
-        }
+        // if(bulletExists == true) {
+        //     bulletX = bulletX - 5;
+        // }
 
 
 
 
         // Skapar en kula när spelaren trycker på space
-        if(keyboard.space && bulletExists == false) {
-          bulletX = playerX;
-          bulletY = playerY;
-          bulletExists = true  
-        }
+        // if(keyboard.space && bulletExists == false) {
+        //   bulletX = playerX;
+        //   bulletY = playerY;
+        //   bulletExists = true  
+        // }
 
         // Movement
         // Kontrollerar spelarens rörelse med piltangentarena
@@ -144,6 +162,16 @@
 
         if (keyboard.down) {
             playerY = playerY + 5;
+        }
+
+
+       // skapar en kula när man trycker på space
+        if(keyboard.space) {
+            bullets.push({
+                x: playerX,
+                y: playerY
+            });
+                
         }
 
         
