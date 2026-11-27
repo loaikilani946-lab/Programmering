@@ -43,6 +43,8 @@
             return;
         }
 
+        // Gör kulan röra sig uppåt
+
          // Håller spelaren inom skärmens gränser
         if (playerX > totalWidth - 20) {
             playerX = totalWidth - 20;
@@ -106,6 +108,10 @@
         // Gör kulan röra sig uppåt
         if(bulletExists == true) {
             bulletY = bulletY - 5;
+        }
+        // Tar bort kulan när den lämnar skärmen
+        if(bulletY < 0) {
+            blletExists = false;
         }
 
         if(bulletExists == true) {
