@@ -16,6 +16,8 @@
     
     var zombieHit = false;
     var lives = 3;
+    var score = 0;
+    var zombieLives = 3;
 
     // variabler för kulan
     // var kulan är i sidled
@@ -43,7 +45,9 @@
             text(totalWidth / 2, totalHeight / 2, 100, "GAME OVER" , "red");
             text(20, 40, 30, "Liv: " + lives, "white");
             return;
+            text(20, 80, 30, "Poäng: " + score, "yellow");
         }
+
 
 
         // Ritar alla kulor
@@ -52,6 +56,13 @@
         circle(bullets[i].x, bullets[i].y, 5, "Green");
         
         // kontrollerar om kulan träffar zombien
+        
+        if (distance(bullets[i].x, bullets[i].y, zombieX, zombieY) < 25) {
+            score = score + 1;
+            zombieX = 100;
+            zombieY = 100;
+            bullets.splice(i, 1);
+         }
         }
          // Tar bort kulor som lämnar skärmen
         for (var i = bullets.length - 1; i >= 0; i--) {
